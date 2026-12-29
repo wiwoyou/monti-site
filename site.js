@@ -292,8 +292,8 @@ all('.modes,.editUI').forEach(root=>{
  const buttons=all('.modeKeys button',root)
  const views=all('.view,.zoom',root),copies=all('.copyMode',root)
  buttons.forEach((b,i)=>b.onclick=()=>{
- buttons.forEach((other,k)=>{other.setAttribute('aria-pressed',i===k);views[k].hidden=k!==i;if(copies[k])copies[k].hidden=k!==i})
- focusVideo()
+ buttons.forEach((other,k)=>{other.setAttribute('aria-pressed',i===k);if(views[k])views[k].hidden=k!==i;if(copies[k])copies[k].hidden=k!==i})
+ root.dataset.mode=i;focusVideo()
  })
 })
 all('.editUI .zoom').forEach((b,i)=>{
