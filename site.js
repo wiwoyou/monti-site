@@ -335,6 +335,8 @@ const guides=all('.guideSteps button'),plates=all('.illustration .plate')
 guides.forEach((b,i)=>b.onclick=()=>{
  guides.forEach((btn,k)=>{btn.setAttribute('aria-pressed',i===k);plates[k].hidden=k!==i})
 })
+const chatKeys=all('.tgChat .modeKeys button'),chatPlates=all('.tgChat .plate')
+chatKeys.forEach((b,i)=>b.onclick=()=>chatKeys.forEach((btn,k)=>{btn.setAttribute('aria-pressed',i===k);chatPlates[k].hidden=k!==i}))
 const previews=all('.autoClip video')
 const onscreen=new Set()
 function updateLoops(){
