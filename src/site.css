@@ -281,7 +281,7 @@ body.mobile{--g:clamp(max(36px,2.5vw),5vw,max(76px,5.2778vw));--gap:clamp(max(32
 .mobile .screen p,.mobile .desc{font-size:max(18px,1.25vw)}
 .mobile .screen h3{font-size:max(23px,1.5972vw)}
 #reels h2,#reels .desc{max-width:max(570px,39.5833vw)}
-#reels .track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:max(14px,0.9722vw);margin:0;padding:0;overflow:visible}
+#reels .track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:max(14px,0.9722vw);margin:0;padding:0;overflow:visible}
 #reels .track article .film{opacity:1;transform:none}
 #reels .track article .cap{visibility:visible}
 #reels .cap>div{display:block}
@@ -546,5 +546,14 @@ footer .legal{margin-top:max(10px,.6944vw)}
 @media(min-width:900px){.shots{height:clamp(372px,30vw,520px);font-size:clamp(14px,1.12vw,19px)}.scr{width:auto;height:calc(clamp(372px,30vw,520px) - 5.1em);aspect-ratio:860/749}}
 @media(prefers-reduced-motion:reduce){.hot{animation:none!important}.shot{transition:none}}
 
-/* заглушка и обложка под роликом: одна картинка на всю карточку, без повтора. НЕ УДАЛЯТЬ */
-video,img[style*="data:"]{background-size:cover;background-position:center;background-repeat:no-repeat}#quality .duo .film video{background-size:contain}
+/* Ролики: картинка лежит над роликом, пока он не показал настоящий кадр. Как устроено: src/README.md */
+.film,.autoClip{position:relative;isolation:isolate}
+.vstill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none}
+#quality .duo .film .vstill,.film:fullscreen .vstill{object-fit:contain}
+.live>.vstill,.frozen>img.vstill,.film:not(.frozen)>canvas,.autoClip:not(.frozen)>canvas{visibility:hidden}
+.film.waiting:before,.film.waiting:after{z-index:2}
+.film.asked.waiting:after{animation:asked .7s ease-in-out infinite alternate}@keyframes asked{to{opacity:.35}}
+@media(max-width:679.98px) and (prefers-reduced-motion:no-preference){body:not(.manual) .film[data-auto] .deck{transition:opacity .25s}body:not(.manual) .film[data-auto]:not(.ready) .deck{opacity:0;pointer-events:none}}
+/* Пока страница едет, раздел появляется, только когда приехал целиком */
+@supports selector(:has(+ *)){body:not(.whole) #page>section:not(:has(+ *)){display:none!important}}
+.soon #start{visibility:hidden}
