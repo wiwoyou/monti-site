@@ -1,4 +1,4 @@
-@font-face{font-family:Inter;src:url(fonts/inter-lat.woff2);font-display:swap;font-weight:100 900}@font-face{font-family:Inter;src:url(fonts/inter-cyr.woff2);font-display:swap;font-weight:100 900;unicode-range:U+0400-04ff}@font-face{font-family:Inter;src:url(fonts/inter-rub.woff2);font-display:swap;font-weight:100 900;unicode-range:U+20BD}
+@font-face{font-family:Inter;src:url(fonts/inter-lat-2.woff2);font-display:swap;font-weight:100 900}@font-face{font-family:Inter;src:url(fonts/inter-cyr.woff2);font-display:swap;font-weight:100 900;unicode-range:U+0400-04ff}@font-face{font-family:Inter;src:url(fonts/inter-rub.woff2);font-display:swap;font-weight:100 900;unicode-range:U+20BD}
 :root{--p:#ff62ab;--bg:#101010;--grey:#bdbdbd;--line:#ffffff33;--soft:#ffffff0b;--grid:repeat(4,minmax(0,1fr));--mono:max(12px,0.8333vw)/1.2 ui-monospace,Consolas,monospace;color-scheme:dark;scroll-behavior:smooth}
 *{box-sizing:border-box;margin:0;padding:0;scrollbar-width:none}::-webkit-scrollbar{display:none}[hidden]{display:none!important}
 body{background:var(--bg);color:#fafafa;font:400 max(16px,1.1111vw)/1.2 Inter,Arial,sans-serif;letter-spacing:-.008em}
@@ -14,7 +14,7 @@ header{height:max(74px,5.1389vw);display:grid;grid-template-columns:1fr auto max
 .tags{display:flex;justify-content:space-between;margin:max(26px,1.8056vw) 0 max(30px,2.0833vw)}.s1{padding-top:0;text-align:center;padding-bottom:max(36px,2.5vw)}.s1 h3{max-width:max(290px,20.1389vw);margin:max(30px,2.0833vw) auto 0;font-weight:390}.s1 small{margin-top:max(20px,1.3889vw)}.s1 h1 em{display:block}
 .scene{height:max(270px,18.75vw);position:relative;margin:0 -24px;isolation:isolate;pointer-events:none}
 .scene:before,.scene:after{content:'';position:absolute;inset:0;z-index:-2}
-.scene:before{background-image:linear-gradient(25deg,#ff62ab,transparent 57%),url(m/sky.webp);background-blend-mode:multiply;background-size:100% 100%,auto 303%;background-position:center,var(--pos);mask-image:linear-gradient(transparent,#000 15%,#000 82%,transparent);mix-blend-mode:screen}
+.scene:before{background-image:linear-gradient(25deg,#ff62ab,transparent 57%),url(m/sky-2.webp);background-blend-mode:multiply;background-size:100% 100%,auto 303%;background-position:center,var(--pos);mask-image:linear-gradient(transparent,#000 15%,#000 82%,transparent);mix-blend-mode:screen}
 .scene:after{background:radial-gradient(ellipse at var(--light,65% 48%),#ff62ab30,transparent 54%);z-index:-1}
 .sky0{--pos:50% 0%;--light:68% 45%;height:max(315px,21.875vw);margin-block:-6px 0}.sky1{--pos:50% 50%;--light:53% 58%}.sky2{--pos:50% 100%;--light:69% 40%}
 .comet{position:absolute;display:block;width:max(230px,15.9722vw);height:max(44px,3.0556vw);left:var(--x,28%);top:var(--y,37%);transform-origin:left center;transform:translateY(-50%) rotate(var(--angle,-24deg));pointer-events:none}
@@ -552,3 +552,6 @@ footer .legal{margin-top:max(10px,.6944vw)}
 .r3 .shots{cursor:pointer;-webkit-tap-highlight-color:transparent}.hot{position:absolute;border-radius:16px;pointer-events:none}.shot.on .hot{animation:hot 1.9s ease-out infinite}.shotNext{display:flex;width:100%;align-items:center;justify-content:center;gap:9px;min-height:46px;margin-top:8px;padding:9px 12px;border-radius:12px;border:1px solid #ff62ab9c;background:#ff62ab1f;color:#fff;font:inherit;font-size:17px;line-height:1.15;letter-spacing:-.02em;cursor:pointer}.shotNext i{font-style:normal;color:var(--p)}.r3 .guideSteps{margin-top:8px}@keyframes hot{0%{box-shadow:0 0 0 0 #ff62abd9}70%,100%{box-shadow:0 0 0 20px #ff62ab00}}
 @container(min-width:480px){.r1 .shot,.r3 .shot{flex-direction:row;align-items:stretch}.r1 figcaption,.r3 figcaption{flex:0 0 37%;padding:26px 0 20px 26px}.r1 .shot b,.r3 .shot b{margin:14px 0 12px;font-size:clamp(28px,5.6cqw,42px)}.r1 .shot em,.r3 .shot em{display:block}.r1 .scr,.r3 .scr{flex:1;border-top:20px solid transparent}.r1 .scr img,.r3 .scr img{}.r3 .hot{translate:0 0}.r2 .shot{flex-basis:46cqw}}
 @media(prefers-reduced-motion:reduce){.hot{animation:none!important}.shot{transition:none}}
+
+/* размытая заглушка, пока картинка едет */
+video,img[style*="data:"]{background-size:cover;background-position:center;background-repeat:no-repeat}#quality .duo .film video{background-size:contain}

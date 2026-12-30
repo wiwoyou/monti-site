@@ -1,7 +1,9 @@
 // Сколько мест осталось по цене 4900 ₽
 const places=47
 // Ролик name лежит в m/name.mp4, обложка в m/name.jpg
-const localMedia=name=>'m/'+name+'.mp4'
+// На телефоне берём лёгкую копию из m/l/, если она есть
+const light=new Set(['bloger', 'business', 'camera-novice-3', 'cut-monti-2', 'mem-full', 'pics-monti-3', 'pics-novice-3', 'subs-monti', 'subs-novice-2', 'two-screens', 'vibe', 'camera-monti', 'cut-before']),phone=matchMedia('(max-width:679px)')
+const localMedia=name=>'m/'+(phone.matches&&light.has(name)?'l/':'')+name+'.mp4'
 
 const all=(s,root=document)=>Array.from(root.querySelectorAll(s)),one=(s,root=document)=>root.querySelector(s),reduce=matchMedia('(prefers-reduced-motion: reduce)')
 const watch=new IntersectionObserver(items=>items.forEach(e=>e.target.classList.toggle('active',e.isIntersecting)))
@@ -9,20 +11,42 @@ all('.screen').forEach(e=>watch.observe(e))
 all('header').forEach(el=>{let b=one('.menu',el),n=one('nav',el);function toggle(show){n.hidden=!show;b.setAttribute('aria-expanded',show)}b.onclick=()=>toggle(n.hidden);n.onclick=()=>toggle(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)})})
 all('[data-go]').forEach(b=>b.onclick=()=>{let id=b.dataset.go,dest=document.getElementById(id)||all('.row')[['','start','reels','how','compare','quality','chat','kit','cost','price','faq','finish'].indexOf(id)-1]?.children[b.closest('section').dataset.v];dest?.scrollIntoView({block:'start',inline:'nearest'})})
 
-// Обложки грузятся, когда до них почти долистали
-const posters=new IntersectionObserver(items=>items.forEach(e=>{if(e.isIntersecting){e.target.poster=e.target.dataset.poster;posters.unobserve(e.target)}}),{rootMargin:'900px 400px'})
-all('video[data-poster]').forEach(v=>posters.observe(v))
+// Сначала приезжают все обложки по порядку, начиная с тех, что на экране. Ролики ждут, чтобы не отнимать сеть
+let calm=false
+;(()=>{
+ const queue=[...all('video[data-poster]'),...all('img[loading=lazy]')],near=new Set();let busy=0
+ const eye=new IntersectionObserver(items=>items.forEach(e=>e.isIntersecting?near.add(e.target):near.delete(e.target)),{rootMargin:'700px 400px'})
+ queue.forEach(e=>eye.observe(e))
+ const go=()=>{calm=true;focusVideo();updateLoops()}
+ function next(){
+  while(busy<4&&queue.length){
+   const i=Math.max(0,queue.findIndex(e=>near.has(e))),e=queue.splice(i,1)[0],url=e.dataset.poster||e.getAttribute('src')
+   busy++;eye.unobserve(e)
+   const pic=new Image(),done=()=>{busy--;if(e.dataset.poster)e.poster=url;else e.loading='eager';next()}
+   pic.onload=pic.onerror=done;pic.src=url
+  }
+  if(!queue.length&&!busy&&!calm)go()
+ }
+ if(document.readyState==='complete')next();else{addEventListener('load',next,{once:true});setTimeout(next,2500)}
+ setTimeout(()=>calm||go(),9000)
+})()
 
 let playing=null
 function pause(v){if(v){v.pause();if(playing===v)playing=null}}
+// Ролик ушёл с экрана недокачанным: отпускаем сеть и помним место
+function release(v){
+ const b=v.buffered,d=v.duration
+ if(!v.dataset.loaded||b.length===1&&b.start(0)<.3&&b.end(0)>=d-.3)return
+ v.back=v.currentTime;v.removeAttribute('src');delete v.dataset.loaded;v.load()
+}
 function source(v,full){
  let name=v.dataset.file
  if(name==='mem')name+=full||v.dataset.full?'-full':'-short'
- if(v.dataset.loaded!==name){v.src=localMedia(name);v.dataset.loaded=name}
+ if(v.dataset.loaded!==name){v.src=localMedia(name);v.dataset.loaded=name;const at=v.back;v.back=0;if(at>.5)v.addEventListener('loadedmetadata',()=>{v.currentTime=at},{once:true})}
  if(full)v.dataset.full='1'
 }
 async function start(v,sound,full=false){
- if(playing!==v)pause(playing)
+ if(playing&&playing!==v){const old=playing;pause(old);release(old)}
  playing=v;source(v,full)
  v.muted=!sound;delete v.dataset.stop
  try{await v.play()}catch{if(playing===v&&v.paused)pause(v)}
@@ -37,9 +61,9 @@ function focusVideo(){
  }
  if(playing){
  if(document.fullscreenElement||playing.webkitDisplayingFullscreen||visible(playing)>.27)return
- pause(playing)
+ const gone=playing;pause(gone);release(gone)
  }
- if(reduce.matches)return
+ if(reduce.matches||!calm)return
  const v=autos.find(v=>(!v.closest(".track")||v.closest(".current"))&&!v.dataset.stop&&visible(v)>.57)
  if(v)start(v,false)
 }
@@ -72,7 +96,7 @@ all('.film').forEach(box=>{
  box.classList.toggle('waiting',v.paused&&!v.currentTime)
  }
  icon(expand,'expand','На весь экран')
- for(const e of ['loadedmetadata','timeupdate','play','pause','volumechange','ended','seeked'])v.addEventListener(e,update)
+ for(const e of ['loadedmetadata','timeupdate','play','pause','volumechange','ended','seeked','emptied'])v.addEventListener(e,update)
  const toggle=()=>{if(!v.paused){v.dataset.stop='1';pause(v)}else start(v,!v.dataset.loaded||!v.muted||meme&&!v.dataset.full,true)}
  play.onclick=toggle
  v.onclick=()=>{if(meme&&!v.dataset.full)start(v,true,true);else toggle()}
@@ -344,8 +368,8 @@ const onscreen=new Set()
 function updateLoops(){
  for(const v of previews){
   const show=onscreen.has(v)&&v.closest('details').open&&!document.hidden&&!reduce.matches&&(!v.closest('.info')||desktop.matches||v.closest('.current'))
-  if(!show){if(!v.paused)v.pause();continue}
-  if(v.paused){v.muted=true;v.loop=true;source(v,false);v.play().catch(()=>{})}
+  if(!show){if(!v.paused){v.pause();release(v)}continue}
+  if(v.paused&&calm){v.muted=true;v.loop=true;source(v,false);v.play().catch(()=>{})}
  }
 }
 const loopWatch=new IntersectionObserver(items=>{
