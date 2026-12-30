@@ -355,12 +355,12 @@ all('#reels article').forEach(item=>one('video',item).addEventListener('play',()
 desktop.addEventListener('change',()=>{one('#reels .track')?.dispatchEvent(new Event('scroll'));focusVideo()})
 
 
-const guides=all('.guideSteps button'),shots=all('.guide .shot'),shotBox=one('.guide .shots')
+const guides=all('.guide .modeKeys button'),shots=all('.guide .shot'),shotBox=one('.guide .shots')
 const markStep=s=>guides.forEach((b,k)=>b.setAttribute('aria-pressed',k==s))
-const showShot=n=>{shots.forEach((s,i)=>s.classList.toggle('on',i===n));markStep(shots[n].dataset.step);const t=one('.shotNext span');if(t){t.textContent=n===shots.length-1?'Посмотреть сначала':n?'Дальше':'Нажимай прямо на экран';t.nextSibling.textContent=n===shots.length-1?'↺':'→'}}
+const showShot=n=>{shots.forEach((s,i)=>s.classList.toggle('on',i===n));markStep(shots[n].dataset.step)}
 guides.forEach((b,i)=>b.onclick=()=>showShot(shots.findIndex(s=>s.dataset.step==i)))
 const nextShot=()=>{showShot((shots.findIndex(s=>s.classList.contains('on'))+1)%shots.length)}
-const nextBtn=one('.shotNext');nextBtn.onclick=shotBox.onclick=nextShot;shotBox.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();nextShot()}}
+shotBox.onclick=nextShot;shotBox.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();nextShot()}}
 const chatKeys=all('.tgChat .modeKeys button'),chatPlates=all('.tgChat .plate')
 chatKeys.forEach((b,i)=>b.onclick=()=>chatKeys.forEach((btn,k)=>{btn.setAttribute('aria-pressed',i===k);chatPlates[k].hidden=k!==i}))
 const previews=all('.autoClip video')
