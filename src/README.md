@@ -18,7 +18,7 @@
 ## Новый ролик
 
 1. `m/имя.mp4` 720×1280 и лёгкая копия для телефона:
-   `ffmpeg -i m/имя.mp4 -vf scale=540:-2 -c:v libx264 -crf 29 -maxrate 620k -bufsize 1240k -pix_fmt yuv420p -c:a aac -b:a 56k -ac 1 -movflags +faststart m/l/имя.mp4`
+   `ffmpeg -i m/имя.mp4 -vf scale=540:-2 -c:v libx264 -crf 29 -maxrate 620k -bufsize 1240k -pix_fmt yuv420p -af "aresample=192000,pan=mono|c0=0.707*c0+0.707*c1,alimiter=limit=0.75:level=false:attack=3:release=60,aresample=48000" -c:a aac -b:a 96k -movflags +faststart m/l/имя.mp4`
 2. Строка в `reels.json`: `"имя": секунда`, лучше в первые две секунды, где надпись уже целая.
-3. Скопировать последний `<article>` в `src/index.html`, поменять имя, заголовок, подпись. Добавить точку в `.dots`. На компьютере число колонок: `#reels .track` в `site.css`, два места (один ряд на большом экране и конец файла, где на ноутбуке ряды по четыре).
-4. `python3 src/build.py`. Заменённому ролику давать новое имя файла.
+3. Скопировать последний `<article>` в `src/index.html`, поменять имя, заголовок, подпись. Добавить точку в `.dots`. На компьютере число колонок: `#reels .track` в `site.css`, два места (один ряд на большом экране и конец файла: ноутбук 5 + 4, планшет 3 + 3 + 3).
+4. `python3 src/build.py`. Звук лёгкой копии не должен упираться в потолок: пик ниже 0 dBFS (`ebur128=peak=true`). Заменённому ролику давать новое имя файла.
