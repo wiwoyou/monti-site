@@ -281,7 +281,7 @@ body.mobile{--g:clamp(max(36px,2.5vw),5vw,max(76px,5.2778vw));--gap:clamp(max(32
 .mobile .screen p,.mobile .desc{font-size:max(18px,1.25vw)}
 .mobile .screen h3{font-size:max(23px,1.5972vw)}
 #reels h2,#reels .desc{max-width:max(570px,39.5833vw)}
-#reels .track{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:max(14px,0.9722vw);margin:0;padding:0;overflow:visible}
+#reels .track{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:max(14px,0.9722vw);margin:0;padding:0;overflow:visible}
 #reels .track article .film{opacity:1;transform:none}
 #reels .track article .cap{visibility:visible}
 #reels .cap>div{display:block}
@@ -557,5 +557,6 @@ footer .legal{margin-top:max(10px,.6944vw)}
 /* Пока страница едет, раздел появляется, только когда приехал целиком */
 @supports selector(:has(+ *)){body:not(.whole) #page>section:not(:has(+ *)){display:none!important}}
 .soon #start{visibility:hidden}
-/* Семь роликов на небольшом ноутбуке и планшете: два ряда, чтобы подписи помещались */
-@media(min-width:880px) and (max-width:1339.98px){#reels .track{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Восемь роликов: на большом экране один ряд, на ноутбуке и планшете два ряда по четыре */
+@media(min-width:680px) and (max-width:1679.98px){#reels .track{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:680px) and (max-width:759.98px){#reels .tech{font-size:11px;letter-spacing:-.04em}}
