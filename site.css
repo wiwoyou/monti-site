@@ -545,3 +545,6 @@ footer .legal{margin-top:max(10px,.6944vw)}
 @media(max-width:899.98px){.guide .modeKeys{grid-template-columns:auto auto auto}}@media(max-width:374.98px){#kit .guide .modeKeys button{font-size:13px;padding:0}}
 @media(min-width:900px){.shots{height:clamp(372px,30vw,520px);font-size:clamp(14px,1.12vw,19px)}.scr{width:auto;height:calc(clamp(372px,30vw,520px) - 5.1em);aspect-ratio:860/749}}
 @media(prefers-reduced-motion:reduce){.hot{animation:none!important}.shot{transition:none}}
+
+/* заглушка и обложка под роликом: одна картинка на всю карточку, без повтора. НЕ УДАЛЯТЬ */
+video,img[style*="data:"]{background-size:cover;background-position:center;background-repeat:no-repeat}#quality .duo .film video{background-size:contain}
