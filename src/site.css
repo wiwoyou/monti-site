@@ -561,3 +561,8 @@ footer .legal{margin-top:max(10px,.6944vw)}
 @media(min-width:1000px) and (max-width:1679.98px){#reels .track{grid-template-columns:repeat(10,minmax(0,1fr))}#reels .track article{grid-column:span 2}#reels .track article:nth-child(6){grid-column:2/span 2}}
 @media(min-width:680px) and (max-width:999.98px){#reels .track{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1680px){#reels .tech{font-size:.78vw;letter-spacing:-.04em;white-space:nowrap}}
+
+/* Числа вилкой (1,5–2 %, 215–286): в одну строку, на телефоне мельче, чтобы встали три в ряд */
+#cost .stat strong{white-space:nowrap}
+@media(max-width:679.98px){#cost .stat:not(:first-child) strong{font-size:min(27px,6.8vw)}}
+@media(min-width:680px) and (max-width:999.98px){#cost .stat:not(:first-child) strong{font-size:3.2vw}}
